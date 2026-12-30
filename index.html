@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="pt-MZ" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Colégio Académico Do Planalto | Ensino com Excelência</title>
+  <meta name="description" content="Colégio Académico Do Planalto em Chimoio, Moçambique. Ensino com Excelência, formação humana, atividades práticas e desenvolvimento integral." />
+  <meta property="og:title" content="Colégio Académico Do Planalto" />
+  <meta property="og:description" content="Ensino com Excelência. Conheça a nossa instituição, propostas educativas e inscrições." />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cap: {
+              navy: '#0A1D69',
+              primary: '#12328A',
+              secondary: '#1A56C4',
+              cyan: '#1AB2C9',
+              light: '#EBF5F8',
+              surface: '#F4F7FB',
+              text: '#0F172A',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            'card': '0 14px 36px -12px rgba(10, 29, 105, 0.12)',
+            'card-hover': '0 24px 48px -12px rgba(10, 29, 105, 0.20)',
+            'glow': '0 0 28px rgba(26, 178, 201, 0.30)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #0F172A;
+      background-color: #FFFFFF;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    :focus-visible {
+      outline: 2px solid #1AB2C9;
+      outline-offset: 2px;
+    }
+
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #0A1D69, #1AB2C9);
+      width: 0%;
+      z-index: 100;
+      transition: width 0.08s linear;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-28px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(28px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible, .reveal-left.is-visible, .reveal-right.is-visible {
+      opacity: 1;
+      transform: translate(0, 0);
+    }
+    .delay-1 { transition-delay: 0.1s; }
+    .delay-2 { transition-delay: 0.2s; }
+    .delay-3 { transition-delay: 0.3s; }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .spin-slow {
+      animation: spinSlow 36s linear infinite;
+    }
+
+    header.is-scrolled {
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px -12px rgba(10, 29, 105, 0.14);
+    }
+
+    #mobile-menu {
+      transition: max-height 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-float, .spin-slow { animation: none !important; }
+      .reveal, .reveal-left, .reveal-right {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+      * { scroll-behavior: auto !important; }
+    }
+  </style>
+  <link rel="icon" href="logo.jpg" type="image/jpeg" />
+</head>
+<body class="antialiased selection:bg-cap-cyan/20 selection:text-cap-navy">
+
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ================= 1. TOP UTILITY BAR ================= -->
+  <div class="bg-cap-navy text-white text-xs hidden sm:block">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-10 flex items-center justify-between">
+      <div class="flex items-center gap-6">
+        <a href="#contactos" class="flex items-center gap-1.5 text-blue-100 hover:text-cap-cyan transition-colors">
+          <i data-lucide="phone" class="w-3.5 h-3.5 text-cap-cyan"></i>
+          <span>870895184</span>
+        </a>
+        <div class="flex items-center gap-1.5 text-blue-100">
+          <i data-lucide="map-pin" class="w-3.5 h-3.5 text-cap-cyan"></i>
+          <span>Chimoio, Manica, Moçambique</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-5">
+        <a href="#inscricoes" class="font-semibold text-cap-cyan hover:text-white transition-colors">
+          Inscrições Abertas
+        </a>
+        <span class="h-3.5 w-px bg-white/20"></span>
+        <a href="https://www.facebook.com/people/Col%C3%A9gio-Acad%C3%A9mico-Do-Planalto/61551871835215/" target="_blank" rel="noopener noreferrer" aria-label="Facebook Oficial" class="flex items-center gap-1.5 text-blue-100 hover:text-white transition-colors">
+          <i data-lucide="facebook" class="w-3.5 h-3.5"></i>
+          <span>Facebook Oficial</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 2. MAIN NAVIGATION HEADER ================= -->
+  <header id="site-header" class="sticky top-0 z-50 bg-white border-b border-slate-100 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="#inicio" class="flex items-center gap-3 group" aria-label="Colégio Académico Do Planalto - Início">
+          <div class="w-14 h-14 rounded-full p-0.5 border-2 border-cap-cyan/60 bg-white shadow-sm overflow-hidden shrink-0 group-hover:scale-105 transition-transform duration-300">
+            <img src="logo.jpg" alt="Logótipo do Colégio Académico Do Planalto" class="w-full h-full object-contain rounded-full" />
+          </div>
+          <div class="leading-tight">
+            <span class="block font-extrabold text-sm sm:text-base tracking-tight text-cap-navy uppercase">Colégio Académico</span>
+            <span class="block font-extrabold text-sm sm:text-base tracking-tight text-cap-primary uppercase">Do Planalto</span>
+            <span class="block text-[11px] text-cap-cyan font-semibold">Ensino com Excelência</span>
+          </div>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-7" aria-label="Navegação principal">
+          <a href="#inicio" class="text-sm font-medium text-slate-700 hover:text-cap-navy transition-colors">Início</a>
+          <a href="#sobre" class="text-sm font-medium text-slate-700 hover:text-cap-navy transition-colors">Sobre Nós</a>
+          <a href="#ensino" class="text-sm font-medium text-slate-700 hover:text-cap-navy transition-colors">Ensino</a>
+          <a href="#atividades" class="text-sm font-medium text-slate-700 hover:text-cap-navy transition-colors">Atividades</a>
+          <a href="#galeria" class="text-sm font-medium text-slate-700 hover:text-cap-navy transition-colors">Galeria</a>
+          <a href="#contactos" class="text-sm font-medium text-slate-700 hover:text-cap-navy transition-colors">Contactos</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <a href="#inscricoes" class="hidden sm:inline-flex items-center justify-center gap-2 bg-cap-navy hover:bg-cap-primary text-white text-sm font-semibold px-6 py-2.5 rounded-full shadow-sm hover:shadow-glow transition-all duration-300 transform hover:-translate-y-0.5">
+            <span>Inscrever-se</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+
+          <button id="mobile-menu-btn" type="button" class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-lg text-cap-navy hover:bg-cap-light transition-colors" aria-controls="mobile-menu" aria-expanded="false" aria-label="Abrir menu">
+            <i data-lucide="menu" id="icon-menu" class="w-6 h-6"></i>
+            <i data-lucide="x" id="icon-close" class="w-6 h-6 hidden"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="lg:hidden max-h-0 opacity-0 overflow-hidden bg-white border-t border-slate-100">
+      <nav class="px-4 py-4 space-y-1" aria-label="Navegação mobile">
+        <a href="#inicio" class="mobile-link block px-4 py-2.5 rounded-lg text-sm font-medium text-slate-800 hover:bg-cap-light hover:text-cap-navy">Início</a>
+        <a href="#sobre" class="mobile-link block px-4 py-2.5 rounded-lg text-sm font-medium text-slate-800 hover:bg-cap-light hover:text-cap-navy">Sobre Nós</a>
+        <a href="#ensino" class="mobile-link block px-4 py-2.5 rounded-lg text-sm font-medium text-slate-800 hover:bg-cap-light hover:text-cap-navy">Ensino</a>
+        <a href="#atividades" class="mobile-link block px-4 py-2.5 rounded-lg text-sm font-medium text-slate-800 hover:bg-cap-light hover:text-cap-navy">Atividades</a>
+        <a href="#galeria" class="mobile-link block px-4 py-2.5 rounded-lg text-sm font-medium text-slate-800 hover:bg-cap-light hover:text-cap-navy">Galeria</a>
+        <a href="#contactos" class="mobile-link block px-4 py-2.5 rounded-lg text-sm font-medium text-slate-800 hover:bg-cap-light hover:text-cap-navy">Contactos</a>
+        <div class="pt-3 mt-2 border-t border-slate-100">
+          <a href="#inscricoes" class="mobile-link flex items-center justify-center w-full bg-cap-navy hover:bg-cap-primary text-white text-sm font-semibold px-5 py-3 rounded-full">
+            Inscrições Abertas
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= 3. HERO SECTION ================= -->
+    <section id="inicio" class="relative bg-cap-surface overflow-hidden">
+      <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-cap-cyan/10 blur-3xl pointer-events-none"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 min-h-[560px] lg:min-h-[640px]">
+        <div class="lg:col-span-6 flex items-center justify-end px-4 sm:px-6 lg:px-12 py-14 lg:py-20 lg:pb-32 relative z-10">
+          <div class="w-full max-w-xl reveal is-visible">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-cap-cyan/30 shadow-sm mb-5">
+              <span class="w-2 h-2 rounded-full bg-cap-cyan animate-pulse"></span>
+              <span class="text-xs font-bold text-cap-navy uppercase tracking-wider">Colégio Académico Do Planalto</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-[56px] font-extrabold text-cap-navy leading-[1.08] tracking-tight mb-6">
+              Ensino com <span class="text-transparent bg-clip-text bg-gradient-to-r from-cap-primary to-cap-cyan">Excelência</span>.<br />
+              Futuro com Propósito.
+            </h1>
+
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-8 max-w-lg">
+              Formamos estudantes com rigor académico, valores sólidos e competências práticas para a vida. Um ambiente seguro, acolhedor e focado na realização de cada aluno.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3.5">
+              <a href="#inscricoes" class="inline-flex items-center justify-center gap-2 bg-cap-navy hover:bg-cap-primary text-white text-sm font-semibold px-7 py-3.5 rounded-xl shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-0.5">
+                <span>Faça a sua inscrição</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+              <a href="#sobre" class="inline-flex items-center justify-center bg-white hover:bg-cap-light text-cap-navy border border-slate-200 hover:border-cap-cyan text-sm font-semibold px-7 py-3.5 rounded-xl transition-all duration-300">
+                Conheça o Colégio
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 relative min-h-[380px] lg:min-h-full overflow-hidden bg-cap-navy/5">
+          <img
+            id="hero-img"
+            src="finalistas.jpg"
+            alt="Estudantes finalistas do Colégio Académico Do Planalto em frente ao mural oficial"
+            class="w-full h-full object-cover object-center transition-transform duration-700 hover:scale-105"
+            loading="eager"
+          />
+          <div class="hidden lg:block absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-cap-surface to-transparent pointer-events-none"></div>
+
+          <div class="hidden sm:flex items-center gap-3 absolute bottom-24 lg:bottom-28 right-6 bg-white/95 backdrop-blur-md px-4 py-3 rounded-2xl shadow-card border border-white animate-float">
+            <div class="w-10 h-10 rounded-xl bg-cap-light text-cap-cyan flex items-center justify-center">
+              <i data-lucide="award" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-cap-navy">Educação Integral</p>
+              <p class="text-[11px] text-slate-500">Teoria, prática e valores</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4. TRÊS PILARES SOBREPOSTOS ================= -->
+    <section class="relative z-20 -mt-14 lg:-mt-20 px-4 sm:px-6 lg:px-8" aria-label="Pilares principais">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-white rounded-2xl p-7 shadow-card hover:shadow-card-hover border border-slate-100 flex items-start gap-4 transition-all duration-300 transform hover:-translate-y-1.5 reveal">
+            <div class="w-12 h-12 rounded-xl bg-cap-light text-cap-navy flex items-center justify-center shrink-0">
+              <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-cap-navy mb-1.5">Rigor Académico</h2>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Ensino focado no domínio da leitura, escrita, ciências e preparação sólida para exames e níveis superiores.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-7 shadow-card hover:shadow-card-hover border border-slate-100 flex items-start gap-4 transition-all duration-300 transform hover:-translate-y-1.5 reveal delay-1">
+            <div class="w-12 h-12 rounded-xl bg-cap-light text-cap-cyan flex items-center justify-center shrink-0">
+              <i data-lucide="sprout" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-cap-navy mb-1.5">Aprender na Prática</h2>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Projetos escolares como hortas educativas, apresentações públicas e atividades culturais que desenvolvem autonomia.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl p-7 shadow-card hover:shadow-card-hover border border-slate-100 flex items-start gap-4 transition-all duration-300 transform hover:-translate-y-1.5 reveal delay-2">
+            <div class="w-12 h-12 rounded-xl bg-cap-light text-cap-primary flex items-center justify-center shrink-0">
+              <i data-lucide="users" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-cap-navy mb-1.5">Formação Humana</h2>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Acompanhamento próximo, disciplina positiva, respeito mútuo e envolvimento ativo com as famílias.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5. SOBRE NÓS ================= -->
+    <section id="sobre" class="py-20 lg:py-28 bg-white overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div class="lg:col-span-6 relative reveal-left">
+            <svg class="hidden sm:block absolute -top-8 left-1/3 w-36 h-36 text-cap-cyan/25 pointer-events-none spin-slow" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+              <circle cx="60" cy="60" r="52" stroke="currentColor" stroke-width="2" stroke-dasharray="10 8"/>
+            </svg>
+
+            <div class="relative z-10 grid grid-cols-12 gap-4 items-center">
+              <div class="col-span-5 space-y-4">
+                <div class="rounded-2xl overflow-hidden shadow-card border border-slate-100 aspect-[4/3] bg-cap-surface group">
+                  <img src="trabahador.jpg" alt="Professor e aluna em atividade de leitura de sílabas no Colégio Académico Do Planalto" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                </div>
+                <div class="rounded-2xl overflow-hidden shadow-card border border-slate-100 aspect-[4/3] bg-cap-surface group">
+                  <img src="dia do trabalhador.jpg" alt="Equipa do Colégio Académico Do Planalto no desfile com faixa institucional" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                </div>
+              </div>
+              <div class="col-span-7">
+                <div class="rounded-2xl overflow-hidden shadow-card border border-slate-100 aspect-[4/5] bg-cap-light group">
+                  <img
+                    src="agro actividades.jpg"
+                    alt="Estudantes e professor na colheita da horta escolar do Colégio Académico Do Planalto"
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 reveal-right">
+            <span class="inline-block text-xs sm:text-sm font-bold text-cap-cyan uppercase tracking-wider mb-3">
+              Sobre Nós
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-cap-navy tracking-tight leading-tight mb-6">
+              Comprometidos em formar cidadãos preparados para o mundo.
+            </h2>
+            <p class="text-slate-600 leading-relaxed mb-7">
+              O <strong>Colégio Académico Do Planalto</strong> distingue-se pela dedicação da sua equipa docente e pela valorização do potencial de cada estudante. Sob o lema <em>"Ensino com Excelência"</em>, aliamos o ensino em sala de aula a experiências práticas, cívicas e comunitárias que despertam a confiança, a curiosidade e a responsabilidade.
+            </p>
+
+            <ul class="space-y-3.5 mb-9">
+              <li class="flex items-center gap-3 text-sm sm:text-base font-medium text-slate-800">
+                <span class="w-6 h-6 rounded-full bg-cap-light text-cap-cyan flex items-center justify-center shrink-0">
+                  <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                </span>
+                <span>Atenção dedicada à alfabetização e leitura desde cedo</span>
+              </li>
+              <li class="flex items-center gap-3 text-sm sm:text-base font-medium text-slate-800">
+                <span class="w-6 h-6 rounded-full bg-cap-light text-cap-cyan flex items-center justify-center shrink-0">
+                  <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                </span>
+                <span>Projetos práticos de agro-atividades e educação ambiental</span>
+              </li>
+              <li class="flex items-center gap-3 text-sm sm:text-base font-medium text-slate-800">
+                <span class="w-6 h-6 rounded-full bg-cap-light text-cap-cyan flex items-center justify-center shrink-0">
+                  <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                </span>
+                <span>Participação ativa em eventos cívicos e celebrações locais</span>
+              </li>
+            </ul>
+
+            <a href="#atividades" class="inline-flex items-center justify-center gap-2 bg-cap-navy hover:bg-cap-primary text-white text-sm font-semibold px-7 py-3 rounded-full shadow-sm hover:shadow transition-all">
+              <span>Ver Atividades em Destaque</span>
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 6. BARRA DE DESTAQUES ================= -->
+    <section id="stats-section" class="py-14 bg-cap-navy text-white relative overflow-hidden">
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(26,178,201,0.18),transparent_50%)] pointer-events-none"></div>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+          <div class="reveal">
+            <p class="text-3xl sm:text-4xl font-extrabold text-cap-cyan stat-counter" data-target="100" data-suffix="%">0%</p>
+            <p class="text-xs sm:text-sm text-blue-100 mt-1">Compromisso com o Aluno</p>
+          </div>
+          <div class="reveal delay-1">
+            <p class="text-3xl sm:text-4xl font-extrabold text-white stat-counter" data-target="2" data-suffix="">0</p>
+            <p class="text-xs sm:text-sm text-blue-100 mt-1">Turnos (Manhã e Tarde)</p>
+          </div>
+          <div class="reveal delay-2">
+            <p class="text-3xl sm:text-4xl font-extrabold text-cap-cyan stat-counter" data-target="3" data-suffix="+">0+</p>
+            <p class="text-xs sm:text-sm text-blue-100 mt-1">Projetos Extracurriculares</p>
+          </div>
+          <div class="reveal delay-3">
+            <p class="text-3xl sm:text-4xl font-extrabold text-white">CAP</p>
+            <p class="text-xs sm:text-sm text-blue-100 mt-1">Ensino com Excelência</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 7. ENSINO E FORMAÇÃO ================= -->
+    <section id="ensino" class="py-20 bg-cap-surface">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <span class="text-xs sm:text-sm font-bold text-cap-cyan uppercase tracking-wider">Ensino e Formação</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-cap-navy mt-2 tracking-tight">Uma base sólida em cada etapa</h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-3">
+            Organizamos o percurso escolar para acompanhar o crescimento intelectual e humano dos nossos estudantes.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-white rounded-2xl p-7 border border-slate-200/70 shadow-sm hover:shadow-card transition-all duration-300 transform hover:-translate-y-1 reveal">
+            <div class="w-11 h-11 rounded-xl bg-cap-light text-cap-navy flex items-center justify-center mb-4">
+              <i data-lucide="layers" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-lg font-bold text-cap-navy mb-2">Níveis de Ensino</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Oferecemos educação de qualidade em diferentes níveis de ensino, com acompanhamento adequado para cada etapa da formação dos alunos.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-7 border border-slate-200/70 shadow-sm hover:shadow-card transition-all duration-300 transform hover:-translate-y-1 reveal delay-1">
+            <div class="w-11 h-11 rounded-xl bg-cap-light text-cap-cyan flex items-center justify-center mb-4">
+              <i data-lucide="book-open" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-lg font-bold text-cap-navy mb-2">Leitura & Escrita</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Acompanhamento dinâmico na alfabetização, fluência verbal e raciocínio lógico desde os primeiros anos.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-7 border border-slate-200/70 shadow-sm hover:shadow-card transition-all duration-300 transform hover:-translate-y-1 reveal delay-2">
+            <div class="w-11 h-11 rounded-xl bg-cap-light text-cap-primary flex items-center justify-center mb-4">
+              <i data-lucide="clock" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-lg font-bold text-cap-navy mb-2">Turnos e Horários</h3>
+            <p class="text-sm text-slate-600 leading-relaxed"> 
+             Oferecemos aulas nos turnos da manhã e da tarde, proporcionando mais flexibilidade para que os alunos escolham o horário que melhor se adapta à sua rotina.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-7 border border-slate-200/70 shadow-sm hover:shadow-card transition-all duration-300 transform hover:-translate-y-1 reveal delay-3">
+            <div class="w-11 h-11 rounded-xl bg-cap-light text-cap-navy flex items-center justify-center mb-4">
+              <i data-lucide="file-text" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-lg font-bold text-cap-navy mb-2">Matrículas</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Realize a matrícula e garanta a vaga do aluno. Consulte a secretaria para verificar documentos, prazos e condições de inscrição.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 8. ATIVIDADES EM DESTAQUE ================= -->
+    <section id="atividades" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+          <div class="max-w-2xl">
+            <span class="text-xs sm:text-sm font-bold text-cap-cyan uppercase tracking-wider">Vida Escolar</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-cap-navy mt-2 tracking-tight">Atividades que marcam a formação</h2>
+          </div>
+          <p class="text-sm text-slate-500 max-w-md">
+            Momentos reais vividos pelos nossos alunos e professores dentro e fora da sala de aula.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+          <article class="bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-card hover:shadow-card-hover transition-all duration-300 group reveal">
+            <div class="aspect-[4/3] overflow-hidden bg-cap-surface">
+              <img src="agro actividades.jpg" alt="Agro-atividades e horta escolar no Colégio Académico Do Planalto" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+            </div>
+            <div class="p-6">
+              <span class="text-xs font-bold text-cap-cyan uppercase tracking-wider">Prática & Sustentabilidade</span>
+              <h3 class="text-lg font-bold text-cap-navy mt-1.5 mb-2">Agro-Atividades Escolares</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Os estudantes participam diretamente no cultivo e colheita, aprendendo sobre responsabilidade, trabalho em equipa e respeito pela natureza.
+              </p>
+            </div>
+          </article>
+
+          <article class="bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-card hover:shadow-card-hover transition-all duration-300 group reveal delay-1">
+            <div class="aspect-[4/3] overflow-hidden bg-cap-surface">
+              <img src="trabahador.jpg" alt="Atividade pública de leitura com sílabas simples" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+            </div>
+            <div class="p-6">
+              <span class="text-xs font-bold text-cap-cyan uppercase tracking-wider">Cultura & Leitura</span>
+              <h3 class="text-lg font-bold text-cap-navy mt-1.5 mb-2">Demonstrações de Leitura</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Incentivamos a confiança e a oratória desde cedo com apresentações educativas e leitura dinâmica de sílabas em eventos abertos.
+              </p>
+            </div>
+          </article>
+
+          <article class="bg-white rounded-2xl overflow-hidden border border-slate-100 shadow-card hover:shadow-card-hover transition-all duration-300 group reveal delay-2">
+            <div class="aspect-[4/3] overflow-hidden bg-cap-surface">
+              <img src="dia do trabalhador.jpg" alt="Desfile do Colégio Académico Do Planalto no Dia do Trabalhador" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+            </div>
+            <div class="p-6">
+              <span class="text-xs font-bold text-cap-cyan uppercase tracking-wider">Espírito Comunitário</span>
+              <h3 class="text-lg font-bold text-cap-navy mt-1.5 mb-2">Eventos Cívicos</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                A nossa comunidade escolar participa ativamente nas celebrações locais, demonstrando união, orgulho e cidadania ativa.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 9. GALERIA INTERATIVA ================= -->
+    <section id="galeria" class="py-20 bg-cap-surface border-t border-slate-200/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+          <div>
+            <span class="text-xs sm:text-sm font-bold text-cap-cyan uppercase tracking-wider">Galeria de Fotos</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-cap-navy mt-2 tracking-tight">A nossa comunidade em imagens</h2>
+          </div>
+
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filtrar galeria">
+            <button type="button" data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-cap-navy text-white transition-colors">
+              Todas
+            </button>
+            <button type="button" data-filter="alunos" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-700 hover:bg-cap-light hover:text-cap-navy transition-colors">
+              Estudantes
+            </button>
+            <button type="button" data-filter="atividades" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-700 hover:bg-cap-light hover:text-cap-navy transition-colors">
+              Atividades
+            </button>
+            <button type="button" data-filter="eventos" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-slate-700 hover:bg-cap-light hover:text-cap-navy transition-colors">
+              Eventos
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <button type="button" class="gallery-item group relative rounded-2xl overflow-hidden shadow-card aspect-[4/3] bg-white text-left" data-category="alunos" data-src="finalistas.jpg" data-caption="Estudantes Finalistas — Colégio Académico Do Planalto">
+            <img src="finalistas.jpg" alt="Estudantes finalistas do Colégio Académico Do Planalto" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-cap-navy/85 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+              <div>
+                <span class="text-[11px] font-semibold text-cap-cyan uppercase">Estudantes</span>
+                <p class="text-white font-semibold text-sm">Finalistas CAP</p>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" class="gallery-item group relative rounded-2xl overflow-hidden shadow-card aspect-[4/3] bg-white text-left" data-category="atividades" data-src="agro actividades.jpg" data-caption="Projeto de Agro-Atividades e Colheita na Horta Escolar">
+            <img src="agro actividades.jpg" alt="Agro-atividades escolares" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-cap-navy/85 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+              <div>
+                <span class="text-[11px] font-semibold text-cap-cyan uppercase">Atividades</span>
+                <p class="text-white font-semibold text-sm">Horta Escolar</p>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" class="gallery-item group relative rounded-2xl overflow-hidden shadow-card aspect-[4/3] bg-white text-left" data-category="eventos" data-src="dia do trabalhador.jpg" data-caption="Desfile Oficial — Colégio Académico Do Planalto">
+            <img src="dia do trabalhador.jpg" alt="Desfile do Dia do Trabalhador" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-cap-navy/85 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+              <div>
+                <span class="text-[11px] font-semibold text-cap-cyan uppercase">Eventos</span>
+                <p class="text-white font-semibold text-sm">Dia do Trabalhador</p>
+              </div>
+            </div>
+          </button>
+
+          <button type="button" class="gallery-item group relative rounded-2xl overflow-hidden shadow-card aspect-[4/3] bg-white text-left" data-category="atividades" data-src="trabahador.jpg" data-caption="Demonstração de Leitura de Sílabas Simples">
+            <img src="trabahador.jpg" alt="Atividade de leitura de sílabas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-t from-cap-navy/85 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+              <div>
+                <span class="text-[11px] font-semibold text-cap-cyan uppercase">Atividades</span>
+                <p class="text-white font-semibold text-sm">Leitura em Público</p>
+              </div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 10. BANNER DE INSCRIÇÕES ================= -->
+    <section id="inscricoes" class="py-20 bg-gradient-to-br from-cap-navy via-cap-primary to-cap-navy relative overflow-hidden">
+      <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-cap-cyan/20 blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-blue-400/20 blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+        <span class="inline-block px-4 py-1.5 rounded-full bg-white/10 text-cap-cyan text-xs font-bold uppercase tracking-widest mb-5 border border-white/15">
+          Inscrições
+        </span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-5">
+          Garanta o futuro do seu educando no Planalto.
+        </h2>
+        <p class="text-base sm:text-lg text-blue-100/90 max-w-2xl mx-auto leading-relaxed mb-9">
+          Venha conhecer a nossa equipa e o nosso ambiente escolar. Fale connosco para obter todas as informações sobre matrículas e vagas disponíveis.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#contactos" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white text-cap-navy hover:bg-cap-light font-bold px-8 py-3.5 rounded-full shadow-lg transition-all transform hover:-translate-y-0.5">
+            <span>Solicitar informações</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+          <a href="https://www.facebook.com/people/Col%C3%A9gio-Acad%C3%A9mico-Do-Planalto/61551871835215/" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-cap-cyan hover:bg-cyan-500 text-cap-navy font-bold px-8 py-3.5 rounded-full shadow-lg transition-all transform hover:-translate-y-0.5">
+            <i data-lucide="facebook" class="w-5 h-5"></i>
+            <span>Visitar página oficial</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 11. CONTACTOS & LOCALIZAÇÃO ================= -->
+    <section id="contactos" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <span class="text-xs sm:text-sm font-bold text-cap-cyan uppercase tracking-wider">Fale Connosco</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-cap-navy mt-2 tracking-tight">Contactos e localização</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5 reveal-left">
+            <div class="bg-cap-surface rounded-2xl p-7 border border-slate-200/70 shadow-sm space-y-6">
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-xl bg-white text-cap-navy shadow-sm flex items-center justify-center shrink-0">
+                  <i data-lucide="map-pin" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-cap-navy text-sm">Endereço</h3>
+                  <p class="text-sm text-slate-600 mt-0.5">Cidade de Chimoio, Manica, Moçambique<br /><span class="text-xs text-slate-400">Bairro Trangapasso</span></p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-xl bg-white text-cap-cyan shadow-sm flex items-center justify-center shrink-0">
+                  <i data-lucide="phone" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-cap-navy text-sm">Telefone / WhatsApp</h3>
+                  <p class="text-sm text-slate-600 mt-0.5">870895184</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-xl bg-white text-cap-primary shadow-sm flex items-center justify-center shrink-0">
+                  <i data-lucide="mail" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-cap-navy text-sm">Email</h3>
+                  <p class="text-sm text-slate-600 mt-0.5">Cap@edu.ac.mz</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-xl bg-white text-cap-navy shadow-sm flex items-center justify-center shrink-0">
+                  <i data-lucide="clock" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-cap-navy text-sm">Horário de atendimento</h3>
+                  <p class="text-sm text-slate-600 mt-0.5">08h/17h</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 reveal-right">
+            <form id="form-contacto" class="bg-white rounded-2xl p-7 sm:p-8 border border-slate-200 shadow-card space-y-4" novalidate>
+              <h3 class="text-xl font-bold text-cap-navy">Enviar Mensagem</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="nome" class="block text-xs font-semibold text-cap-navy uppercase tracking-wider mb-1.5">Nome completo *</label>
+                  <input type="text" id="nome" name="nome" required placeholder="O seu nome" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-cap-cyan focus:ring-2 focus:ring-cap-cyan/20 outline-none transition" />
+                </div>
+                <div>
+                  <label for="contacto" class="block text-xs font-semibold text-cap-navy uppercase tracking-wider mb-1.5">Telefone ou Email *</label>
+                  <input type="text" id="contacto" name="contacto" required placeholder="Ex.: 84xxxxxxx" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-cap-cyan focus:ring-2 focus:ring-cap-cyan/20 outline-none transition" />
+                </div>
+              </div>
+              <div>
+                <label for="mensagem" class="block text-xs font-semibold text-cap-navy uppercase tracking-wider mb-1.5">Mensagem *</label>
+                <textarea id="mensagem" name="mensagem" rows="4" required placeholder="Escreva o seu pedido de informação ou questão sobre inscrições..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:border-cap-cyan focus:ring-2 focus:ring-cap-cyan/20 outline-none transition resize-none"></textarea>
+              </div>
+              <div id="form-feedback" class="hidden text-sm font-medium p-3.5 rounded-xl" role="status"></div>
+              <button type="submit" class="inline-flex items-center justify-center gap-2 bg-cap-navy hover:bg-cap-primary text-white font-semibold px-7 py-3 rounded-full shadow-sm hover:shadow-glow transition-all">
+                <span>Enviar mensagem</span>
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= 12. FOOTER ================= -->
+  <footer class="bg-cap-navy text-blue-100 pt-14 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-white/10">
+        <div class="lg:col-span-2 flex items-start gap-4">
+          <div class="w-14 h-14 rounded-full bg-white p-0.5 shrink-0 overflow-hidden">
+            <img src="logo.jpg" alt="Logótipo CAP" class="w-full h-full object-contain rounded-full" />
+          </div>
+          <div>
+            <p class="font-extrabold text-lg text-white mb-1">Colégio Académico Do Planalto</p>
+            <p class="text-xs font-semibold text-cap-cyan uppercase tracking-wider mb-2">Ensino com Excelência</p>
+            <p class="text-sm text-blue-100/80 max-w-md leading-relaxed">
+              Comprometidos com uma educação de qualidade, rigor académico e formação integral dos nossos estudantes em Chimoio.
+            </p>
+          </div>
+        </div>
+        <div>
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Navegação</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#inicio" class="hover:text-cap-cyan transition-colors">Início</a></li>
+            <li><a href="#sobre" class="hover:text-cap-cyan transition-colors">Sobre Nós</a></li>
+            <li><a href="#ensino" class="hover:text-cap-cyan transition-colors">Ensino</a></li>
+            <li><a href="#atividades" class="hover:text-cap-cyan transition-colors">Atividades</a></li>
+            <li><a href="#galeria" class="hover:text-cap-cyan transition-colors">Galeria</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-3">Contactos</h4>
+          <ul class="space-y-2 text-sm text-blue-100/80">
+            <li>Chimoio, Manica, Moçambique</li>
+            <li>870895184</li>
+            <li>Cap@edu.ac.mz</li>
+            <li>
+              <a href="https://www.facebook.com/people/Col%C3%A9gio-Acad%C3%A9mico-Do-Planalto/61551871835215/" target="_blank" rel="noopener noreferrer" class="text-cap-cyan hover:text-white transition-colors">
+                Facebook Oficial
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-6 text-center sm:text-left text-xs text-blue-200/70">
+        © 2026 Colégio Académico Do Planalto. Todos os direitos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= LIGHTBOX MODAL ================= -->
+  <div id="lightbox" class="fixed inset-0 z-[100] hidden items-center justify-center bg-[#06123E]/95 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
+    <button id="lightbox-close" type="button" class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors" aria-label="Fechar">
+      <i data-lucide="x" class="w-6 h-6"></i>
+    </button>
+    <button id="lightbox-prev" type="button" class="absolute left-4 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors" aria-label="Anterior">
+      <i data-lucide="chevron-left" class="w-6 h-6"></i>
+    </button>
+    <button id="lightbox-next" type="button" class="absolute right-4 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors" aria-label="Seguinte">
+      <i data-lucide="chevron-right" class="w-6 h-6"></i>
+    </button>
+    <div class="max-w-4xl w-full text-center">
+      <img id="lightbox-img" src="" alt="" class="max-h-[78vh] mx-auto rounded-xl shadow-2xl object-contain" />
+      <p id="lightbox-caption" class="text-blue-100 text-sm font-medium mt-4"></p>
+    </div>
+  </div>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) window.lucide.createIcons();
+
+      const header = document.getElementById('site-header');
+      const progressBar = document.getElementById('scroll-progress');
+      const heroImg = document.getElementById('hero-img');
+
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+
+        progressBar.style.width = `${scrollPercent}%`;
+        header.classList.toggle('is-scrolled', scrollTop > 15);
+
+        if (heroImg && scrollTop < 800 && window.innerWidth >= 1024) {
+          heroImg.style.transform = `scale(1.04) translateY(${scrollTop * 0.08}px)`;
+        }
+      }, { passive: true });
+
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconMenu = document.getElementById('icon-menu');
+      const iconClose = document.getElementById('icon-close');
+
+      function toggleMenu(forceClose = false) {
+        const isOpen = menuBtn.getAttribute('aria-expanded') === 'true';
+        const open = forceClose ? false : !isOpen;
+        menuBtn.setAttribute('aria-expanded', String(open));
+        mobileMenu.style.maxHeight = open ? mobileMenu.scrollHeight + 'px' : '0px';
+        mobileMenu.style.opacity = open ? '1' : '0';
+        iconMenu.classList.toggle('hidden', open);
+        iconClose.classList.toggle('hidden', !open);
+      }
+
+      menuBtn.addEventListener('click', () => toggleMenu());
+      document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => toggleMenu(true)));
+
+      const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entries, observer) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealEls.forEach(el => obs.observe(el));
+      } else {
+        revealEls.forEach(el => el.classList.add('is-visible'));
+      }
+
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const counters = document.querySelectorAll('.stat-counter');
+      let countersStarted = false;
+
+      function runCounters() {
+        if (countersStarted || prefersReduced) return;
+        countersStarted = true;
+        counters.forEach(counter => {
+          const target = parseInt(counter.dataset.target, 10);
+          const suffix = counter.dataset.suffix || '';
+          const duration = 1400;
+          const start = performance.now();
+
+          function step(now) {
+            const progress = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            const value = Math.floor(eased * target);
+            counter.textContent = `${value}${suffix}`;
+            if (progress < 1) requestAnimationFrame(step);
+            else counter.textContent = `${target}${suffix}`;
+          }
+          requestAnimationFrame(step);
+        });
+      }
+
+      const statsSection = document.getElementById('stats-section');
+      if (statsSection && 'IntersectionObserver' in window) {
+        const statsObs = new IntersectionObserver(entries => {
+          if (entries[0].isIntersecting) {
+            runCounters();
+            statsObs.disconnect();
+          }
+        }, { threshold: 0.25 });
+        statsObs.observe(statsSection);
+      }
+
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const galleryItems = Array.from(document.querySelectorAll('.gallery-item'));
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.filter;
+          filterBtns.forEach(b => {
+            b.classList.remove('bg-cap-navy', 'text-white');
+            b.classList.add('bg-white', 'text-slate-700');
+          });
+          btn.classList.add('bg-cap-navy', 'text-white');
+          btn.classList.remove('bg-white', 'text-slate-700');
+          galleryItems.forEach(item => {
+            item.classList.toggle('hidden', !(filter === 'all' || item.dataset.category === filter));
+          });
+        });
+      });
+
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxCaption = document.getElementById('lightbox-caption');
+      let currentIndex = 0;
+
+      const visibleItems = () => galleryItems.filter(i => !i.classList.contains('hidden'));
+      const openLightbox = idx => {
+        const items = visibleItems();
+        if (!items.length) return;
+        currentIndex = (idx + items.length) % items.length;
+        lightboxImg.src = items[currentIndex].dataset.src;
+        lightboxCaption.textContent = items[currentIndex].dataset.caption;
+        lightbox.classList.replace('hidden', 'flex');
+        document.body.style.overflow = 'hidden';
+      };
+      const closeLightbox = () => {
+        lightbox.classList.replace('flex', 'hidden');
+        document.body.style.overflow = '';
+      };
+
+      galleryItems.forEach(item => item.addEventListener('click', () => openLightbox(visibleItems().indexOf(item))));
+      document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+      document.getElementById('lightbox-prev').addEventListener('click', () => openLightbox(currentIndex - 1));
+      document.getElementById('lightbox-next').addEventListener('click', () => openLightbox(currentIndex + 1));
+      lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+      document.addEventListener('keydown', e => {
+        if (lightbox.classList.contains('hidden')) return;
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowLeft') openLightbox(currentIndex - 1);
+        if (e.key === 'ArrowRight') openLightbox(currentIndex + 1);
+      });
+
+      const form = document.getElementById('form-contacto');
+      const feedback = document.getElementById('form-feedback');
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        feedback.classList.remove('hidden', 'bg-red-50', 'text-red-700', 'bg-emerald-50', 'text-emerald-700');
+        if (!form.nome.value.trim() || !form.contacto.value.trim() || !form.mensagem.value.trim()) {
+          feedback.textContent = 'Por favor, preencha todos os campos obrigatórios.';
+          feedback.classList.add('bg-red-50', 'text-red-700');
+          return;
+        }
+        feedback.textContent = 'Obrigado! A sua mensagem foi validada com sucesso.';
+        feedback.classList.add('bg-emerald-50', 'text-emerald-700');
+        form.reset();
+      });
+    });
+  </script>
+</body>
+</html>
